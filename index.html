@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kosmail - Professionale dal 1920 | Coming Soon</title>
+  
+  <!-- SEO tags -->
+  <meta name="description" content="Kosmail: L'eccellenza che esalta il tuo talento. Dal 1920 il partner strategico per i professionisti della bellezza.">
+  <meta name="keywords" content="Kosmail, B2B bellezza, forniture parrucchieri, estetica, ingrosso, prodotti professionali">
+  <meta name="author" content="Kosmail">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="background-layer" aria-hidden="true"></div>
+  <div class="background-overlay" aria-hidden="true"></div>
+
+  <!-- Main glassmorphic content wrapper -->
+  <main class="main-wrapper">
+    <div class="glass-card">
+      
+      <!-- Top badge -->
+      <span class="badge">Professionale dal 1920</span>
+
+      <!-- Logo section -->
+      <div class="logo-container">
+        <!-- Add a fallback alt text -->
+        <img src="assets/images/Logo.png" alt="Kosmail Logo">
+      </div>
+
+      <!-- Typography -->
+      <h1>L'eccellenza che esalta <br>il tuo <i>talento</i>.</h1>
+      
+      <p class="subtitle">
+        La nostra presenza online si sta evolvendo per offrirti un'esperienza senza pari.<br>
+        Il partner strategico per i professionisti della bellezza sta tornando.
+      </p>
+
+      <!-- Notification form -->
+      <form class="notify-form" id="notifyForm" onsubmit="event.preventDefault(); submitForm();">
+        <input 
+          type="email" 
+          id="emailInput" 
+          class="input-field" 
+          placeholder="Il tuo indirizzo email..." 
+          required
+          aria-label="Indirizzo email per le notifiche"
+          style="padding-right: 130px;"
+        >
+        <button type="submit" class="btn-submit" id="submitBtn">
+          Avvisami
+        </button>
+      </form>
+
+      <!-- Footer contact -->
+      <div class="footer-text">
+        Sei un salone partner? <a href="mailto:info@kosmail.it">Scrivici a info@kosmail.it</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Simple script for the form feedback -->
+  <script>
+    function submitForm() {
+      const btn = document.getElementById('submitBtn');
+      const input = document.getElementById('emailInput');
+      
+      if(input.value) {
+        // Mocking a loading state
+        btn.innerText = 'Invio in corso...';
+        btn.style.opacity = '0.7';
+        
+        setTimeout(() => {
+          btn.innerText = 'Iscritto!';
+          btn.style.background = '#4CAF50';
+          btn.style.opacity = '1';
+          input.value = '';
+          input.placeholder = 'Grazie per l\\'interesse!';
+          
+          setTimeout(() => {
+            btn.innerText = 'Avvisami';
+            btn.style.background = 'var(--color-charcoal-brown-900)';
+          }, 4000);
+        }, 1200);
+      }
+    }
+  </script>
+</body>
+</html>

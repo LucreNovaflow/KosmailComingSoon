@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  /* Font */
+  --font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+
+  /* Colors */
+  --color-charcoal-brown-50: #f2f3f2;
+  --color-charcoal-brown-900: #282928;
+  --color-charcoal-brown-950: #121311;
+  --color-parchment-50: #f6f4ee;
+  --color-parchment-100: #e0ded7;
+  --color-alabaster-grey-500: #848381;
+
+  --color-accent: #c4a165; /* A luxurious gold-ish tone that pairs well with charcoal */
+
+  /* Dimensions & Spacing */
+  --radius-lg: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* Animations */
+  --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-charcoal-brown-900);
+  background-color: var(--color-charcoal-brown-950); /* Fallback */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* We have a fullscreen layout */
+}
+
+/* Background Image Layer */
+.background-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image: url('./assets/images/Copertina.jpeg');
+  background-size: cover;
+  background-position: center;
+  /* Slight ambient scale out animation */
+  animation: zoomBg 20s ease-out forwards;
+}
+
+/* Overlay to ensure glassmorphism contrast based on the image */
+.background-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4));
+  /* Added a bit of a grain texture simulation with gradient */
+}
+
+/* Main Container */
+.main-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 680px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Ultra Premium Glassmorphic Card (User Spec) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* For Safari */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 3rem 4rem;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: fadeUp 1.2s var(--transition-slow) forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Logo */
+.logo-container {
+  margin-bottom: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.logo-container img {
+  height: 48px;
+  width: auto; /* Adjust based on actual logo */
+  object-fit: contain;
+  /* Adding a subtle glow effect to the logo */
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+}
+
+/* Typography */
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: var(--color-charcoal-brown-900);
+  background: rgba(255,255,255,0.4);
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+h1 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+  color: #000;
+}
+
+h1 i {
+  /* Using italic as requested in brand identity */
+  font-style: italic;
+  font-weight: 300;
+}
+
+p.subtitle {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-charcoal-brown-900);
+  margin-bottom: 2.5rem;
+  opacity: 0.9;
+}
+
+/* Form */
+.notify-form {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.input-field {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  color: var(--color-charcoal-brown-900);
+  font-family: inherit;
+  outline: none;
+  transition: all var(--transition-fast);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.input-field:focus {
+  border-color: rgba(0,0,0,0.3);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.5), inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.input-field::placeholder {
+  color: var(--color-alabaster-grey-500);
+}
+
+.btn-submit {
+  position: absolute;
+  right: 0.35rem;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-charcoal-brown-900);
+  color: var(--color-parchment-50);
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.btn-submit:hover {
+  background: #000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+/* Footer / Contact */
+.footer-text {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 500;
+}
+
+.footer-text a {
+  color: var(--color-charcoal-brown-900);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0,0,0,0.2);
+  transition: border-color var(--transition-fast);
+}
+
+.footer-text a:hover {
+  border-color: var(--color-charcoal-brown-900);
+}
+
+/* Keyframes */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomBg {
+  0% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .glass-card {
+    padding: 2.5rem 1.5rem;
+  }
+  h1 {
+    font-size: 2.25rem;
+  }
+  p.subtitle {
+    font-size: 1rem;
+  }
+  .notify-form {
+    flex-direction: column;
+    background: transparent;
+  }
+  .input-field {
+    width: 100%;
+    margin-bottom: 0.75rem;
+  }
+  .btn-submit {
+    position: static;
+    width: 100%;
+    padding: 1rem;
+  }
+}
