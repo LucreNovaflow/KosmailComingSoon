@@ -6,6 +6,7 @@
 
 ## 1. Panoramica del Brand
 
+
 | Campo | Dettaglio |
 |---|---|
 | **Nome** | Kosmail |
