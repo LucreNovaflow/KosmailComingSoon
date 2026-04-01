@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-charcoal-brown-50: #f2f3f2;
+    --color-charcoal-brown-100: #dcdddc;
+    --color-charcoal-brown-200: #c5c6c5;
+    --color-charcoal-brown-300: #afb0af;
+    --color-charcoal-brown-400: #989998;
+    --color-charcoal-brown-500: #828382;
+    --color-charcoal-brown-600: #6c6d6b;
+    --color-charcoal-brown-700: #555655;
+    --color-charcoal-brown-800: #3f403e;
+    --color-charcoal-brown-900: #282928;
+    --color-charcoal-brown-950: #121311;
+
+    --color-white-50: #f6f4ee;
+    --color-white-100: #e0ded7;
+    --color-white-200: #cac7c1;
+    --color-white-300: #b3b1aa;
+    --color-white-400: #9d9a94;
+    --color-white-500: #87847d;
+    --color-white-600: #716e66;
+    --color-white-700: #5b5750;
+    --color-white-800: #444139;
+    --color-white-900: #2e2a23;
+    --color-white-950: #18140c;
+
+    --color-parchment-50: #f6f4ee;
+    --color-parchment-100: #e0ded7;
+    --color-parchment-200: #c9c7c1;
+    --color-parchment-300: #b3b1aa;
+    --color-parchment-400: #9d9a94;
+    --color-parchment-500: #87847d;
+    --color-parchment-600: #706e66;
+    --color-parchment-700: #5a5750;
+    --color-parchment-800: #444139;
+    --color-parchment-900: #2d2a23;
+    --color-parchment-950: #17140c;
+
+    --color-alabaster-grey-50: #f4f3f1;
+    --color-alabaster-grey-100: #dedddb;
+    --color-alabaster-grey-200: #c7c6c4;
+    --color-alabaster-grey-300: #b1b0ae;
+    --color-alabaster-grey-400: #9a9997;
+    --color-alabaster-grey-500: #848381;
+    --color-alabaster-grey-600: #6e6c6a;
+    --color-alabaster-grey-700: #575654;
+    --color-alabaster-grey-800: #413f3d;
+    --color-alabaster-grey-900: #2a2927;
+    --color-alabaster-grey-950: #141210;
+
+    --color-soft-linen-50: #f2f4f0;
+    --color-soft-linen-100: #dcdeda;
+    --color-soft-linen-200: #c5c7c3;
+    --color-soft-linen-300: #afb1ad;
+    --color-soft-linen-400: #989b96;
+    --color-soft-linen-500: #828580;
+    --color-soft-linen-600: #6b6e69;
+    --color-soft-linen-700: #555853;
+    --color-soft-linen-800: #3e423c;
+    --color-soft-linen-900: #282b26;
+    --color-soft-linen-950: #11150f;
+
+    --breakpoint-3xl: 1920px;
+}
+
+@layer utilities {
+    .animate-marquee {
+        animation: marquee 60s linear infinite;
+    }
+
+    .group:hover .animate-marquee {
+        animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+}
